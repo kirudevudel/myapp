@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deployment – Study Material Scheduler Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="tutorial-nav">
+    <a href="index.html" class="tutorial-nav__brand">Study Material Scheduler – Tutorial</a>
+    <div class="tutorial-nav__links">
+      <a href="index.html">Introduction</a>
+      <a href="setup.html">Setup</a>
+      <a href="build.html">Build</a>
+      <a href="deploy.html" class="tutorial-nav__links--current">Deploy</a>
+      <a href="reference.html">Reference</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <h1>Deployment</h1>
+    <p>Get your Study Material Scheduler from your computer onto the internet so anyone with the link can use it.</p>
+
+    <h2 id="what-is-deployment">What Is Deployment?</h2>
+    <blockquote>
+      Right now your app runs only on your computer. If you close your laptop, no one can use it. <strong>Deployment</strong> means putting your app on a server—a computer that’s always on—so anyone with the URL can access it anytime. We use <strong>Vercel</strong> because it’s free for personal projects, it automatically redeploys when you update your code, and it was made by the same team that made Next.js, so they work together very well.
+    </blockquote>
+
+    <h2 id="push-github">Push Your Code to GitHub</h2>
+    <p>First, put your code on GitHub. Vercel will then pull it from there.</p>
+    <ol>
+      <li>Go to <a href="https://github.com" target="_blank" rel="noopener">github.com</a> and sign in.</li>
+      <li>Click the <strong>+</strong> in the top right → <strong>New repository</strong>.</li>
+      <li>Name your repository (e.g. <code>study-material-scheduler</code>—lowercase, dashes for spaces).</li>
+      <li>Keep it <strong>Public</strong> (required for free Vercel hosting).</li>
+      <li>Do <strong>not</strong> check “Add a README” or “Add .gitignore”—your project already has these from Cursor.</li>
+      <li>Click <strong>Create repository</strong>.</li>
+      <li>You’ll see a page with instructions—keep this tab open.</li>
+    </ol>
+    <p>In Cursor:</p>
+    <ol>
+      <li>Open the terminal (View → Terminal).</li>
+      <li>Ask Cursor: “Please help me push this project to GitHub. My repository URL is [paste the URL from GitHub].”</li>
+      <li>Cursor will guide you through the git commands (often <code>git init</code>, <code>git add .</code>, <code>git commit</code>, <code>git remote add origin &lt;url&gt;</code>, <code>git push -u origin main</code>).</li>
+      <li>Refresh your GitHub page—you should see your files.</li>
+    </ol>
+
+    <h2 id="deploy-vercel">Deploy to Vercel</h2>
+    <ol>
+      <li>Go to <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> and sign in with GitHub.</li>
+      <li>Click <strong>Add New Project</strong>.</li>
+      <li>You’ll see a list of your GitHub repositories—select your Study Material Scheduler repo.</li>
+      <li>Before deploying, add your InstantDB App ID:
+        <ul>
+          <li>Click <strong>Environment Variables</strong>.</li>
+          <li>Add a new variable:</li>
+          <li><strong>Name:</strong> <code>NEXT_PUBLIC_INSTANT_APP_ID</code></li>
+          <li><strong>Value:</strong> Your InstantDB App ID (the one you copied from the InstantDB dashboard).</li>
+          <li>Click <strong>Add</strong>.</li>
+        </ul>
+      </li>
+      <li>Click <strong>Deploy</strong>.</li>
+      <li>Wait 1–2 minutes for the build to finish.</li>
+      <li>When it says “Congratulations!”—click the URL to open your live app.</li>
+    </ol>
+    <p><strong>What are environment variables?</strong></p>
+    <blockquote>
+      Some values (like your App ID) are better not hardcoded in files that are public on GitHub. <strong>Environment variables</strong> let you pass configurable or sensitive values into your app without putting them directly in the code. The <code>NEXT_PUBLIC_</code> prefix tells Next.js this variable is safe to expose to the browser (your App ID is public anyway).
+    </blockquote>
+
+    <h2 id="live">Your App Is Live</h2>
+    <p>Your Study Material Scheduler is now on the internet. You can share the URL, use it from your phone, and it will keep working even when your computer is off.</p>
+    <p><strong>Automatic updates:</strong> Whenever you push new code to GitHub, Vercel will rebuild and redeploy your app. This usually takes 1–2 minutes.</p>
+    <p>For next steps and troubleshooting, see <a href="reference.html">Reference</a>.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

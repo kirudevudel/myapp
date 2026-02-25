@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Your App – Study Material Scheduler Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="tutorial-nav">
+    <a href="index.html" class="tutorial-nav__brand">Study Material Scheduler – Tutorial</a>
+    <div class="tutorial-nav__links">
+      <a href="index.html">Introduction</a>
+      <a href="setup.html">Setup</a>
+      <a href="build.html" class="tutorial-nav__links--current">Build</a>
+      <a href="deploy.html">Deploy</a>
+      <a href="reference.html">Reference</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <h1>Building Your App</h1>
+    <p>You’ll create a project folder, paste a single build prompt into Cursor, and let the AI generate your Study Material Scheduler. Make sure you’ve completed Setup and have your <strong>InstantDB App ID</strong> ready.</p>
+
+    <h2 id="project-folder">Create Your Project Folder</h2>
+    <ol>
+      <li>Create a new folder on your computer for this project. Name it something simple, like <code>study-material-scheduler</code> (no spaces—use dashes). Put it somewhere easy to find (e.g. Desktop or Documents).</li>
+      <li>Open <strong>Cursor</strong>.</li>
+      <li>Go to <strong>File → Open Folder</strong> and select your new folder.</li>
+      <li>You should see an empty folder in Cursor’s sidebar.</li>
+    </ol>
+
+    <h2 id="build-prompt">The Build Prompt</h2>
+    <p><strong>Before you proceed:</strong> Make sure you completed the Setup page and have your <strong>InstantDB App ID</strong> copied. If not, go to your InstantDB dashboard at <a href="https://instantdb.com/dash" target="_blank" rel="noopener">https://instantdb.com/dash</a> and copy it.</p>
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>Open <strong>Cursor’s Composer</strong> (Ctrl+I on Windows, Cmd+I on Mac)—the chat where you describe what you want.</li>
+      <li>Copy the entire prompt below and paste it into the Composer.</li>
+      <li><strong>Important:</strong> Replace <code>YOUR_APP_ID_HERE</code> in the prompt with your actual InstantDB App ID.</li>
+      <li>Press Enter and let Cursor generate the app.</li>
+    </ol>
+
+    <h3>Copy This Build Prompt</h3>
+    <p>Select all the text in the box and copy it, or use the Copy button. Then paste into Cursor’s Composer and replace <code>YOUR_APP_ID_HERE</code> with your App ID.</p>
+
+    <div class="pre-wrapper">
+      <pre><code class="language-markdown">Build me a Next.js web application. Here are the complete specifications:
+
+## Tech Stack (DO NOT DEVIATE)
+- Next.js 14+ with App Router (not Pages Router)
+- TypeScript
+- Tailwind CSS for styling
+- InstantDB for database and authentication (use @instantdb/react)
+
+## InstantDB Configuration
+My InstantDB App ID is: YOUR_APP_ID_HERE
+
+Initialize InstantDB in a file at `src/lib/db.ts` like this:
+
+import { init } from '@instantdb/react';
+import schema from '../../instant.schema';
+
+const APP_ID = 'YOUR_APP_ID_HERE';
+
+export const db = init({
+  appId: APP_ID,
+  schema
+});
+
+## App Description
+Study Material Scheduler: an app for students in a community, college, or project group to reserve and share study materials (engineering books, drafting kits, projectors, laptops, tablets, etc.). Allocation is based on material count and time slots. The same material must not be assigned to multiple students at the same time. Materials are auto-locked when assigned and auto-released when the time period ends.
+
+## Data Model
+Create an InstantDB schema in `instant.schema.ts` with these entities:
+
+- users: linked to InstantDB auth; extend with firstName (string), lastName (string), communityOrCollege (string)
+- communities: name (string), type (string: "community" | "college" | "project_group")
+- materials: name (string), totalCount (number), slug (string). Seed with: Engineering Books (25), Scientific Calculators (15), Drafting Kits (10), Projectors (5), Laptops (8), Tablets (12)
+- allocations: materialId (ref to materials), userId (ref to users), startTime (date), endTime (date), status (string: "active" | "completed")
+
+Relations:
+- Each allocation belongs to one material and one user
+- Each material has many allocations
+- User has many allocations
+
+## Authentication
+Implement user authentication using InstantDB's Magic Code flow:
+1. User enters their email
+2. InstantDB sends a 6-digit code to that email
+3. User enters the code to log in
+4. Use db.useAuth() to check login status
+5. Protect routes that require authentication (dashboard, booking)
+
+For registration, collect: First Name, Last Name, Community/College (dropdown from communities), Email, Password. After successful registration, redirect to the Login page.
+
+## Pages to Create
+- `/` - Landing: redirect to login or dashboard based on auth
+- `/login` - Login page with email input and magic code verification
+- `/register` - Registration form (firstName, lastName, community/college dropdown, email, password); on success redirect to /login
+- `/dashboard` - Materials dashboard: card or table layout showing material name, total count, available count, who currently holds each (student name, allocation end date/time), quick search/filter, visual availability indicator (e.g. Available vs Fully booked). Requires auth.
+- `/book` - Allocation &amp; Booking: show pre-booked time slots per material, current allocation details; form to select material, view next available slot, request allocation for a time range. Material auto-locks when allocated and auto-releases after end time. Requires auth.
+
+## Core Features
+1. Users register with first name, last name, community/college, email, password; then log in with magic code.
+2. View materials dashboard with total count, available count, and who has each material until when.
+3. See pre-booked future time slots for each material.
+4. Request allocation for the next available time slot; prevent double booking; first-come-first-served.
+5. When allocation time expires, material becomes available again automatically; next booking becomes active.
+
+## UI Requirements
+- UDEL Blue and Yellow as primary colors; Blue Hen mascot/logo on every page in a cool, fun style.
+- Consistent layout: top-right Logout button; Back and Forward navigation buttons.
+- Clean, modern design with Tailwind CSS; mobile-responsive.
+- Loading states while data is fetched; error messages when something goes wrong.
+
+## File Structure
+Use this structure:
+
+src/
+  app/
+    layout.tsx
+    page.tsx
+    login/page.tsx
+    register/page.tsx
+    dashboard/page.tsx
+    book/page.tsx
+  components/
+    (reusable components)
+  lib/
+    db.ts
+instant.schema.ts
+instant.perms.ts
+
+## Getting Started Steps
+1. Create the Next.js app: npx create-next-app@latest . --tailwind --eslint --app --src-dir --import-alias "@/*" --typescript
+2. Install InstantDB: npm install @instantdb/react
+3. Create the schema, permissions, and all pages/components above.
+4. Set up instant.perms.ts so only authenticated users can read/write their own data and allocations as appropriate.
+
+Please create all necessary files with complete, working code.</code></pre>
+    </div>
+
+    <h2 id="what-to-expect">What to Expect</h2>
+    <p>When you run the prompt:</p>
+    <ul>
+      <li>Cursor will start generating files—you’ll see them appear in the sidebar.</li>
+      <li>It may take a few minutes; let it finish.</li>
+      <li>Cursor might ask clarifying questions—answer them based on your app idea.</li>
+      <li>When it’s done, you’ll have a full project structure.</li>
+    </ul>
+    <p>Don’t worry if there are errors at first (we’ll fix them), the code looks overwhelming (you don’t need to understand every line), or Cursor asks you to run terminal commands—just follow its instructions.</p>
+
+    <h2 id="run-locally">Running Your App Locally</h2>
+    <ol>
+      <li>Open the <strong>terminal in Cursor</strong> (View → Terminal, or Ctrl+`).</li>
+      <li>Run:</li>
+    </ol>
+    <div class="pre-wrapper">
+      <pre><code class="language-bash">npm run dev</code></pre>
+    </div>
+    <ol start="3">
+      <li>Wait for it to compile (you’ll see “Ready” and a URL).</li>
+      <li>Open your browser and go to <strong>http://localhost:3000</strong>.</li>
+      <li>You should see your app.</li>
+    </ol>
+    <p><strong>What is localhost?</strong></p>
+    <blockquote>
+      When you run your app in development, it’s not on the internet yet—it’s only on your computer. <code>localhost</code> is a special address meaning “this computer.” <code>:3000</code> is the “port”—like a specific door this app uses.
+    </blockquote>
+
+    <h2 id="fixing-issues">Fixing Issues with Cursor</h2>
+    <p>If something doesn’t work:</p>
+    <ol>
+      <li>Look at the error message (in the browser or terminal).</li>
+      <li>Copy the error.</li>
+      <li>Open Cursor’s Composer (Ctrl+I / Cmd+I).</li>
+      <li>Paste the error and ask: “I’m getting this error. Please fix it.”</li>
+      <li>Cursor will suggest changes—apply them and try again.</li>
+    </ol>
+    <p>You don’t need to understand the error yourself; showing it to the AI is enough.</p>
+
+    <p>When your app runs locally and you’re happy with it, go to <a href="deploy.html">Deploy</a> to put it on the internet.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

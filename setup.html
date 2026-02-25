@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prerequisites & Setup – Study Material Scheduler Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="tutorial-nav">
+    <a href="index.html" class="tutorial-nav__brand">Study Material Scheduler – Tutorial</a>
+    <div class="tutorial-nav__links">
+      <a href="index.html">Introduction</a>
+      <a href="setup.html" class="tutorial-nav__links--current">Setup</a>
+      <a href="build.html">Build</a>
+      <a href="deploy.html">Deploy</a>
+      <a href="reference.html">Reference</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <h1>Prerequisites & Setup</h1>
+    <p>Before building your app, you need accounts and tools in place. This page walks you through creating your GitHub, Vercel, and InstantDB accounts, creating your InstantDB app, and installing Node.js and Cursor.</p>
+
+    <h2 id="accounts">Create Your Accounts</h2>
+
+    <h3>GitHub Account</h3>
+    <p><strong>What it is:</strong> A site where developers store and share code.<br>
+    <strong>Why you need it:</strong> Your code will live here, and GitHub connects to Vercel so your app can deploy automatically.</p>
+    <p><strong>Steps:</strong> Go to <a href="https://github.com" target="_blank" rel="noopener">github.com</a> → Sign up → Verify your email. Choose a professional username—it will be part of your app’s URL.</p>
+
+    <h3>Vercel Account</h3>
+    <p><strong>What it is:</strong> A service that hosts web apps (puts them on the internet).<br>
+    <strong>Why you need it:</strong> Vercel will take your code from GitHub and make it available to anyone with the URL.</p>
+    <p><strong>Steps:</strong> Go to <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a> → Sign up with GitHub → Authorize access. The free “Hobby” plan is enough.</p>
+
+    <h3>InstantDB Account</h3>
+    <p><strong>What it is:</strong> A backend service that stores data and handles user authentication.<br>
+    <strong>Why you need it:</strong> Your app needs somewhere to store user accounts, materials, and bookings. InstantDB provides that.</p>
+    <p><strong>Steps:</strong> Go to <a href="https://instantdb.com" target="_blank" rel="noopener">instantdb.com</a> → Sign up → Verify your email.</p>
+
+    <h2 id="instantdb-app">Create Your InstantDB App</h2>
+    <p>This step is critical. You’ll create an “app” in InstantDB that will hold your Study Material Scheduler’s data.</p>
+    <ol>
+      <li>Go to <a href="https://instantdb.com/dash" target="_blank" rel="noopener">https://instantdb.com/dash</a> (the InstantDB dashboard).</li>
+      <li>Click <strong>Create App</strong>.</li>
+      <li>Name your app (e.g. <em>Study Material Scheduler</em> or your project name).</li>
+      <li>You’ll see your <strong>App ID</strong>—a long string of letters, numbers, and dashes, for example:</li>
+    </ol>
+    <div class="pre-wrapper">
+      <pre><code class="language-text">566ffee5-e773-4b68-a132-29678f8f6eea</code></pre>
+    </div>
+    <p><strong>What is the App ID?</strong></p>
+    <blockquote>
+      Think of the App ID like a mailing address for your database. When your app reads or writes data, it needs to know where to send the request. The App ID tells InstantDB: “this request is for <em>this</em> app’s data, not someone else’s.” The App ID is <strong>public</strong>—it’s safe to include in your code. It’s not a password. InstantDB uses a separate permissions system to control who can read or write data.
+    </blockquote>
+    <ol start="5">
+      <li><strong>Copy your App ID</strong> and save it somewhere (notes app or text file). You’ll need it on the Build page.</li>
+      <li>Keep the InstantDB dashboard tab open—you’ll return to it later.</li>
+    </ol>
+
+    <h2 id="node">Install Node.js</h2>
+    <p><strong>What is Node.js?</strong></p>
+    <blockquote>
+      Website code runs in the user’s browser. During development, you also need to run code on your own computer—to preview the app, install packages, and prepare for deployment. Node.js is a “translator” that lets your computer run JavaScript outside the browser.
+    </blockquote>
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>Go to <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a>.</li>
+      <li>Download the <strong>LTS version</strong> (Long Term Support—the stable, recommended one).</li>
+      <li>Run the installer and follow the prompts.</li>
+      <li>To verify: open your terminal and run:</li>
+    </ol>
+    <div class="pre-wrapper">
+      <pre><code class="language-bash">node --version</code></pre>
+    </div>
+    <p>You should see a version number (e.g. <code>v20.x.x</code>).</p>
+    <p><strong>What is a terminal?</strong></p>
+    <blockquote>
+      The terminal (or “command line”) is a text-based way to give instructions to your computer. Instead of clicking icons, you type commands. It can look intimidating, but you’ll only need a few commands, and Cursor can run them for you. On <strong>Mac</strong>: open the “Terminal” app (search in Spotlight). On <strong>Windows</strong>: open “PowerShell” or “Command Prompt” (search in the Start menu).
+    </blockquote>
+
+    <h2 id="cursor">Install Cursor</h2>
+    <p><strong>What is Cursor?</strong></p>
+    <blockquote>
+      Cursor is a code editor—a text editor built for writing code—with a built-in AI assistant. You describe what you want in plain English, and Cursor writes the code. You’ll use Cursor to direct the AI, not to write code yourself.
+    </blockquote>
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>Go to <a href="https://cursor.com" target="_blank" rel="noopener">https://cursor.com</a>.</li>
+      <li>Download and install Cursor.</li>
+      <li>Open Cursor and complete the setup wizard.</li>
+      <li>Sign in or create an account when prompted.</li>
+    </ol>
+
+    <h2 id="cursor-docs">Configure Cursor for This Project</h2>
+    <p><strong>Why this step matters</strong></p>
+    <blockquote>
+      Cursor’s AI is trained on lots of code and docs, but it has a “knowledge cutoff”—it may not know the latest tools. InstantDB is newer, so the AI might not know it as well. By adding InstantDB’s documentation to Cursor, you give the AI a reference it can use. That improves the code it generates.
+    </blockquote>
+    <p><strong>When to add documentation:</strong> For newer or less common tools (like InstantDB), or when you get wrong or outdated suggestions.<br>
+    <strong>When it’s not necessary:</strong> For very popular tools (e.g. basic React, JavaScript) or simple patterns the AI has seen many times.</p>
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>Open <strong>Cursor Settings</strong> (Ctrl+, on Windows; Cmd+, on Mac).</li>
+      <li>Go to <strong>Features → Docs</strong>.</li>
+      <li>Click <strong>Add Doc</strong>.</li>
+      <li>Enter this URL: <code>https://www.instantdb.com/docs</code></li>
+      <li>Wait for Cursor to finish indexing (may take a minute).</li>
+      <li>Confirm InstantDB appears in your docs list.</li>
+    </ol>
+
+    <p>Once this is done, go to <a href="build.html">Build</a> to create your project and run the build prompt.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Steps & Troubleshooting – Study Material Scheduler Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="tutorial-nav">
+    <a href="index.html" class="tutorial-nav__brand">Study Material Scheduler – Tutorial</a>
+    <div class="tutorial-nav__links">
+      <a href="index.html">Introduction</a>
+      <a href="setup.html">Setup</a>
+      <a href="build.html">Build</a>
+      <a href="deploy.html">Deploy</a>
+      <a href="reference.html" class="tutorial-nav__links--current">Reference</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <h1>Next Steps & Troubleshooting</h1>
+    <p>Use this page when you want to change your app, add features, or fix common issues.</p>
+
+    <h2 id="making-changes">Making Changes to Your App</h2>
+    <p>After your app is deployed, you can improve it like this:</p>
+    <ol>
+      <li><strong>Edit in Cursor</strong> — Open your project and use the Composer to describe what you want to add or change.</li>
+      <li><strong>Test locally</strong> — Run <code>npm run dev</code> and check that everything works at http://localhost:3000.</li>
+      <li><strong>Push to GitHub</strong> — Use Cursor’s source control or ask Cursor to push your changes.</li>
+      <li><strong>Automatic deployment</strong> — Vercel will detect the push and redeploy within a few minutes.</li>
+    </ol>
+
+    <h2 id="feature-ideas">Ideas for Features to Add</h2>
+    <p>Some features you might add next for your Study Material Scheduler:</p>
+    <ul>
+      <li><strong>Notifications</strong> — Notify users when their allocation is coming up or when a material becomes available.</li>
+      <li><strong>Waitlist</strong> — Let students join a waitlist when a material is fully booked and assign them when a slot frees up.</li>
+      <li><strong>Admin dashboard</strong> — A separate view for admins to manage inventory (add/remove materials, change counts).</li>
+      <li><strong>Role-based access</strong> — Distinguish Admin vs Student so only admins can manage materials and settings.</li>
+      <li><strong>Mobile tweaks</strong> — Improve touch targets and layout for phones and tablets.</li>
+    </ul>
+    <p>To add any of these, describe what you want in Cursor. For example:</p>
+    <blockquote>
+      “I want users to get a notification when their allocation is about to end. Add a simple in-app notice or use the browser’s notification API to remind them 10 minutes before the end time.”
+    </blockquote>
+
+    <h2 id="troubleshooting">Troubleshooting (FAQ)</h2>
+    <p>Click a question to expand the answer.</p>
+
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">I see a blank page</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Open your browser’s developer console (Right-click → Inspect → Console tab), look for red error messages, copy the error, and ask Cursor: “I’m getting this error. Please fix it.”</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">npm run dev shows an error</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Read the error message—it often says what’s wrong. A common fix is to run <code>npm install</code> to ensure all packages are installed. You can also ask Cursor: “I’m getting this error when running npm run dev: [paste error].”</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">My app works locally but not on Vercel</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Check that the environment variable <code>NEXT_PUBLIC_INSTANT_APP_ID</code> is set in your Vercel project (Settings → Environment Variables). Check the build logs in Vercel’s dashboard for errors. Make sure you pushed all your files to GitHub.</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">Login isn’t working</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Verify your InstantDB App ID is correct in your code and in Vercel’s environment variables. Use a valid email address and check your spam folder for the magic code email. In the InstantDB dashboard, confirm that email auth is enabled for your app.</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">My changes aren’t showing up on the live site</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>Confirm you pushed your changes to GitHub (check the repository in your browser). Vercel may take 1–2 minutes to rebuild. Try a hard refresh in the browser (Ctrl+Shift+R or Cmd+Shift+R).</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button type="button" class="accordion-header" aria-expanded="false">I want to start over</button>
+      <div class="accordion-content">
+        <div class="accordion-content-inner">
+          <p>You can delete your Vercel project and your GitHub repository, create a new folder, and run through the build prompt again. Starting fresh is fine and sometimes the easiest option.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="learning-more">Learning More</h2>
+    <p>If you want to understand more of what’s happening under the hood:</p>
+    <ul>
+      <li><a href="https://nextjs.org/docs" target="_blank" rel="noopener">Next.js Documentation</a> — The framework</li>
+      <li><a href="https://instantdb.com/docs" target="_blank" rel="noopener">InstantDB Documentation</a> — The database and auth</li>
+      <li><a href="https://tailwindcss.com/docs" target="_blank" rel="noopener">Tailwind CSS Documentation</a> — Styling</li>
+      <li><a href="https://react.dev" target="_blank" rel="noopener">React Documentation</a> — The UI library</li>
+    </ul>
+    <p>You don’t need to read these to use your app—they’re there if you’re curious.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

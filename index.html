@@ -3,21 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poems</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Introduction & Concepts – Study Material Scheduler Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="poem1.html">Poem 1</a>
-    <a href="poem2.html">Poem 2</a>
-    <a href="poem3.html">Poem 3</a>
+  <nav class="tutorial-nav">
+    <a href="index.html" class="tutorial-nav__brand">Study Material Scheduler – Tutorial</a>
+    <div class="tutorial-nav__links">
+      <a href="index.html" class="tutorial-nav__links--current">Introduction</a>
+      <a href="setup.html">Setup</a>
+      <a href="build.html">Build</a>
+      <a href="deploy.html">Deploy</a>
+      <a href="reference.html">Reference</a>
+    </div>
   </nav>
-  <h1>Poems</h1>
-  <ul>
-    <li><a href="poem1.html">Quiet Keys</a></li>
-    <li><a href="poem2.html">The Loop</a></li>
-    <li><a href="poem3.html">Merge</a></li>
-  </ul>
+
+  <main class="main-content">
+    <h1>Introduction & Concepts</h1>
+
+    <h2 id="welcome">Welcome</h2>
+    <p>Congratulations on starting this journey. By the end of this tutorial, you’ll have a real, working web app on the internet—your <strong>Study Material Scheduler</strong>—that students can use to reserve and share study materials. You don’t need to write code yourself: you’ll be directing an AI assistant (Cursor) to build the app for you. Your job is to follow the steps, paste the right prompts, and learn <em>why</em> things work the way they do.</p>
+
+    <h2 id="what-were-building">What We’re Building</h2>
+    <p>You’re building a <strong>Study Material Scheduler</strong>: an app that lets students in a community, college, or project group reserve and share study materials—like engineering books, drafting kits, projectors, laptops, and tablets. The system makes sure materials are allocated by availability, the same item isn’t given to two people at once, and items are auto-locked when assigned and auto-released when the time period ends. When you’re done, you’ll have registration and login, a materials dashboard, and a booking flow—all with UDEL Blue & Yellow branding and the Blue Hen mascot. This will be a real app that others can use.</p>
+
+    <h2 id="understanding-web-apps">Understanding Dynamic Web Apps</h2>
+
+    <h3>What Is a Web App?</h3>
+    <p>A <strong>website</strong> is usually a set of static pages: text, images, and links that don’t change based on who’s viewing or what they do. A restaurant’s menu page is a website. A <strong>web app</strong> is interactive and stores data: users sign in, create and save things, and see different content depending on their account. Google Docs is a web app. Your Study Material Scheduler is a web app because users register, log in, and save their bookings and allocations.</p>
+
+    <h3>The Client–Server Model</h3>
+    <p>Think of a restaurant. The <strong>dining room</strong> is where customers sit, read the menu, and place orders. The <strong>kitchen</strong> is where food is prepared and stored. Customers don’t go into the kitchen—they interact with the dining room and send requests (orders) to the kitchen.</p>
+    <blockquote>
+      <strong>Web apps work the same way:</strong><br>
+      • <strong>Frontend (client)</strong> = The dining room. It’s what users see and interact with in their browser—buttons, forms, text, images.<br>
+      • <strong>Backend (server)</strong> = The kitchen. It stores data, processes requests, and sends responses. Users never see it directly.<br>
+      • <strong>API</strong> = The waiter. It carries requests from the frontend to the backend and brings responses back.
+    </blockquote>
+
+    <h3>Why Do We Need Both?</h3>
+    <p><strong>Data persistence:</strong> If data lived only in the browser, it would disappear when you close the tab. The backend stores it so it’s there next time.<br>
+    <strong>Multiple users:</strong> When many students use your app, they all need to see the same materials and bookings. That data has to live in one central place—the backend.<br>
+    <strong>Security:</strong> Rules like “only the person who booked can cancel” or “only admins can add materials” are enforced where users can’t change the code—on the backend.</p>
+
+    <h3>What This Means for Your App</h3>
+    <p>The frontend will be built with <strong>React</strong> (via Next.js)—a popular way to build interactive interfaces. The backend will be handled by <strong>InstantDB</strong>—a service that stores your data and handles user accounts. You don’t build a backend from scratch; InstantDB provides one for you.</p>
+
+    <h2 id="tools">The Tools We’ll Use</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>What It Does</th>
+          <th>Analogy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cursor</strong></td>
+          <td>An AI-powered code editor that writes code for you</td>
+          <td>Your coding assistant</td>
+        </tr>
+        <tr>
+          <td><strong>Next.js</strong></td>
+          <td>A framework for building the frontend</td>
+          <td>The blueprint for your dining room</td>
+        </tr>
+        <tr>
+          <td><strong>InstantDB</strong></td>
+          <td>A backend service that stores data and handles users</td>
+          <td>Your kitchen, fully staffed</td>
+        </tr>
+        <tr>
+          <td><strong>Vercel</strong></td>
+          <td>A hosting service that puts your app online</td>
+          <td>The building that houses your restaurant</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub</strong></td>
+          <td>Where your code is stored and versioned</td>
+          <td>A filing cabinet for your blueprints</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>When you’re ready, head to <a href="setup.html">Setup</a> to create your accounts and install everything you need.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script src="scripts.js"></script>
 </body>
 </html>
